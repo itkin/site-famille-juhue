@@ -36,7 +36,7 @@ window.JUHUE = {
         ["Naissance", "4 mai 1954 à Casablanca", "index"],
         ["Décès", "9 avril 2013 à Suresnes, acte n° 249 ; obsèques à Ploemeur", "imprime"],
         ["Métier", "Inspectrice générale de la jeunesse et des sports, nommée le 6 février 2013 ; auparavant directrice régionale de la jeunesse et des sports de Franche-Comté (2006-2009)", "imprime"],
-        ["Distinction", "Chevalier de l'Ordre national du Mérite, Journal officiel du 15 mai 2010", "imprime"],
+        ["Distinction", "Chevalier de l'Ordre national du Mérite, Journal officiel du 15 mai 2010, pour 35 ans d'activités professionnelles", "imprime"],
         ["Parents", "Julien Morvan et Anne Marcelle Marie Dourver, selon le cadre familial ; la filiation complète reste à lire sur l'acte de naissance", "famille"]
       ],
       sources: "Fichier INSEE ; avis Ouest-France du 11 avril 2013 ; Journal officiel.",
@@ -49,7 +49,8 @@ window.JUHUE = {
         ["Naissance", "22 mai 1900 à Mortain", "index"],
         ["Décès", "10 février 1981 à Granville, acte n° 36", "index"],
         ["Métier", "Instituteur à Cuves le 28 juillet 1934, puis directeur de l'école de garçons de Coulouvray-Boisbenâtre en octobre 1934", "index"],
-        ["Résistance", "Résistant FN/FTPF à Coulouvray-Boisbenâtre, d'après Wikimanche et Jacques Lejamtel, La résistance des humbles, 2025, p. 251-252", "imprime"],
+        ["Résistance", "En mars-avril 1943, il héberge des réfractaires au STO, distribue des cartes d'alimentation et diffuse des tracts. Après l'arrestation de Robert Colléate, il contacte Léon Pinel ; Arsène Paris le rattache au réseau. De juin à août 1944, il diffuse les nouvelles de la radio et aide des prisonniers russes évadés.", "imprime"],
+        ["Témoignage", "En octobre 1944, Louis Pétri, « Commandant Tanguy », écrit : « Patriote fervent, a apporté une aide entièrement désintéressée à la Résistance. » Aucune décoration n'a été trouvée.", "imprime"],
         ["Parents", "Louis Marie Juhué et Sidonie Joséphine Marie Leroux", "index"],
         ["Épouse", "Renée Marie Le Duc ; date et lieu du mariage non trouvés", "index"]
       ],
@@ -127,7 +128,8 @@ window.JUHUE = {
         ["Mariage", "7 juin 1859 à Barenton, avec Philomène Angélique Hamon", "index"]
       ],
       sources: "Acte de naissance d'Oisseau, 1829 ; arbres nanybol1 et genea50com pour le décès et le mariage.",
-      notes: "Le patronyme est écrit « Juhué » dans l'acte." },
+      notes: "Le patronyme est écrit « Juhué » dans l'acte.",
+      archive: "emile-1829" },
 
     { id: "philomene", name: "Philomène Angélique Hamon", branch: "juhue", branches: ["juhue"],
       birth: "9 février 1839, Barenton", death: "", places: "Barenton",
@@ -250,7 +252,8 @@ window.JUHUE = {
         ["Mariage", "4 février 1910 à Saint-Hilaire-Petitville, avec Marie Eugénie Joséphine Lachasse", "index"],
         ["Guerre", "Arrivé au corps le 12 août 1914 ; adjudant-chef en avril 1916 ; 136e régiment d'infanterie", "index"],
         ["Mort", "Tué à l'ennemi le 4 septembre 1916 à Chilly (Somme), mort pour la France ; inhumé à la nécropole nationale de Maucourt, tombe n° 1340", "index"],
-        ["Imprimé", "« Leduc René, adjudant » figure parmi les tués du 136e RI pour les combats de Chilly, Maucourt et Chaulnes, dans l'historique régimentaire de 1920", "imprime"],
+        ["Citation", "« Sous officier d'un calme et d'une bravoure qui ne se sont jamais démentis depuis le début de la campagne. Tombé glorieusement pour la France en assurant crânement sa mission d'adjoint au chef de bataillon au cours de l'attaque de Chilly. »", "index"],
+        ["Historique", "« Leduc René, adjudant » figure parmi les tués du 136e RI pour les combats de Chilly, Maucourt et Chaulnes, dans l'historique régimentaire de 1920", "imprime"],
         ["Décorations", "Médaille militaire et Croix de guerre, selon les arbres", "index"]
       ],
       sources: "Arbres papiercrepon, nanybol1, fanettes ; Historique du 136e RI, Rennes, 1920.",
@@ -403,12 +406,14 @@ window.JUHUE = {
         ["Naissance", "2 septembre 1898 à Brest-Recouvrance", "index"],
         ["Décès", "25 décembre 1977 à Brest, acte n° 2013", "index"],
         ["Matricule", "Table alphabétique de Brest, classe 1918, cote 1 R 1611, vue 12 : Marcel Victor, matricule 3041 ; le registre correspondant est 1 R 1606", "acte"],
+        ["Citation", "Aucune citation ni décoration trouvée pour lui", "index"],
         ["Métiers", "Ajusteur en 1917 ; artilleur de 1917 à 1919, sous-lieutenant en 1919 ; représentant de commerce", "index"],
         ["Guerre 1939-1941", "Mobilisé en septembre 1939 au 50e RA à Fougères, prisonnier le 4 juin 1940, rapatrié en août 1941", "index"],
         ["Mariage", "26 novembre 1926 à Lambézellec, section Pilier-Rouge, avec Marie Josèphe Félicienne Le Coat", "index"]
       ],
       sources: "INSEE ; table militaire lue ; arbres scaumont et alaing44.",
-      notes: "Sa présence à Nancy en 1928 n'est pas expliquée. L'hypothèse d'un déplacement lié à son métier de représentant de commerce reste une hypothèse." },
+      notes: "Sa présence à Nancy en 1928 n'est pas expliquée. L'hypothèse d'un déplacement lié à son métier de représentant de commerce reste une hypothèse.",
+      archive: "brest-1918" },
 
     { id: "lecoat-marie", name: "Marie Josèphe Félicienne Le Coat", branch: "dourver", branches: ["dourver"],
       birth: "20 novembre 1906, Lambézellec", death: "22 mars 1997, Brest", places: "Lambézellec, Brest",
@@ -547,11 +552,15 @@ window.JUHUE = {
         ["Naissance", "11 mars 1853, vers quatre heures du soir, chez ses parents ; le père est alors sous-brigadier des douanes au poste de Beg-Meil", "acte"],
         ["Décès", "Décembre 1954, à 101 ans", "index"],
         ["Carrière", "Mousse en 1866, premier maître timonier en 1878, lieutenant de vaisseau en 1888, capitaine de frégate", "index"],
-        ["Légion d'honneur", "Chevalier en 1893, officier en 1907 ; notice Léonore 120428", "imprime"],
+        ["Légion d'honneur", "Chevalier par décret du 12 juillet 1893, reçu à Brest le 5 août 1893 ; officier par décret du 29 décembre 1907, alors capitaine de frégate et directeur du Service de la Flotte à Sidi-Abdallah, reçu à Bizerte le 27 janvier 1908", "acte"],
+        ["Campagnes", "Mousse le 29 mars 1866 ; campagnes de 1870-71, mers de Chine, Madagascar, expédition des Marquises en 1873, tour du monde sur le Tage ; commandant du Condor en Crète en 1905", "acte"],
+        ["Observations", "Félicitations ministérielles en septembre 1890, avril 1894 et juillet 1905 ; remerciements ministériels en juin 1897", "acte"],
+        ["Centenaire", "Le dossier porte le tampon « CENTENAIRE – déc. 1954 »", "acte"],
         ["Mariage", "9 septembre 1883 à Lanildut, avec Marie Sidonie Quivoron", "index"]
       ],
-      sources: "Extrait de naissance du dossier Léonore 120428 ; notice Léonore ; arbre scaumont.",
-      notes: "Oncle de Marcel Victor Dourver. Aucune photographie dans le dossier Léonore, selon la phase 4." },
+      sources: "Extrait de naissance du dossier Léonore 120428 ; état de services lu selon le rapport des citations ; arbre scaumont.",
+      notes: "Oncle de Marcel Victor Dourver. Aucune photographie dans le dossier Léonore. Le rapport des citations écrit aussi « Bec-Meil » et le témoin « François Coquiron » ; la transcription du site suit l'image fournie.",
+      archive: "victor" },
 
     { id: "louis-desire", name: "Louis Désiré Marie Dourver", branch: "dourver", branches: ["dourver"],
       birth: "1er février 1855, Fouesnant", death: "13 décembre 1947, Lanildut", places: "Fouesnant, Beg-Meil, Lanildut, Brest",
@@ -560,10 +569,12 @@ window.JUHUE = {
         ["Naissance", "1er février 1855, environ neuf heures du soir, chez ses parents ; le père est alors sous-brigadier des douanes au port de Beg-Meil", "acte"],
         ["Décès", "13 décembre 1947 à Lanildut", "index"],
         ["Carrière", "Mousse en 1868, médaille militaire en 1884, enseigne de vaisseau en 1886, lieutenant de vaisseau en 1891", "index"],
-        ["Légion d'honneur", "Chevalier en 1895 ; notice Léonore 120426", "imprime"],
+        ["Médaille militaire", "Décret du 8 juillet 1884, alors premier maître de timonerie sur le Trident", "acte"],
+        ["Légion d'honneur", "Chevalier par décret du 11 juillet 1895, reçu à Toulon le 28 juillet 1895 à bord du Neptune", "acte"],
         ["Mariage", "23 septembre 1888 à Lanildut, avec Marie Émilie Masson", "index"]
       ],
-      sources: "Extrait de naissance du dossier Léonore 120426 ; notice Léonore ; arbre scaumont.",
+      sources: "Extrait de naissance du dossier Léonore 120426 ; dossier lu selon le rapport des citations ; arbre scaumont.",
+      archive: "louis-desire",
       notes: "La fonction de sous-directeur d'une école des pupilles de la Nation à Brest en 1904 est signalée avec une date à vérifier, l'appellation datant de 1917. Le round 3 écrit « Marie Émilie Masson » ; le round 2 écrivait « Marie Émile Masson »." },
 
     { id: "henri-dourver", name: "Henri Étienne Marie Dourver", branch: "dourver", branches: ["dourver"],
@@ -583,8 +594,9 @@ window.JUHUE = {
       facts: [
         ["Naissance", "11 août 1884 à Lanildut, Kerdréver", "imprime"],
         ["Décès", "23 mai 1951 à Toulouse", "imprime"],
-        ["Métier", "Capitaine d'artillerie ; blessé en août 1916 et en avril 1917", "index"],
-        ["Mandat", "Président de la délégation spéciale de Lanildut en 1944-1945, puis maire SFIO de 1945 à 1947", "imprime"]
+        ["Métier", "Officier d'artillerie ; blessé en août 1916 et en avril 1917, par gaz", "index"],
+        ["Décoration", "Croix de guerre avec deux étoiles de bronze et une étoile de vermeil ; les libellés des citations n'ont pas été retrouvés", "index"],
+        ["Mandat", "Président de la délégation spéciale de Lanildut en 1944-1945, puis maire de 1945 à 1947", "imprime"]
       ],
       sources: "Wikipédia, article Lanildut ; arbre scaumont.",
       notes: "Fils de Victor Marie Dourver, donc cousin de Marcel." },
@@ -701,7 +713,42 @@ window.JUHUE = {
         ["Parenté", "Fils de Charles Le Duc, notaire, et de Maria Le More ; petit-fils de Joachim Le Duc ; cousin germain de Georges Le Duc", "index"]
       ],
       sources: "Wikimanche ; Wikipédia ; arbre nanybol1 pour la parenté.",
-      notes: "Il n'est pas un ancêtre direct de Mathieu. La planche fournie porte son nom ; l'identification du portrait avec le sculpteur repose sur ce titre. Le buste photographié est celui de sa tombe au cimetière Saint-Gabriel à Caen." }
+      notes: "Il n'est pas un ancêtre direct de Mathieu. La planche fournie porte son nom ; l'identification du portrait avec le sculpteur repose sur ce titre. Le buste photographié est celui de sa tombe au cimetière Saint-Gabriel à Caen." },
+
+    { id: "etienne-henry-naux", name: "Étienne Henry Naux", branch: "dourver", branches: ["dourver"],
+      birth: "1er mars 1838, Porspoder", death: "26 janvier 1897", places: "Porspoder",
+      occupation: "Pilote de la flotte de première classe", proof: "acte",
+      facts: [
+        ["Métier", "Pilote de la flotte de première classe", "acte"],
+        ["Légion d'honneur", "Chevalier par décret du 3 mai 1889, reçu le 23 juin 1889 à bord de l'aviso l'Élan", "acte"],
+        ["Parenté", "Présenté comme parent proche, collatéral, de l'épouse d'Amélina ; le degré exact n'est pas établi dans ce dossier", "index"]
+      ],
+      sources: "Rapport des citations militaires, dossier Léonore lu sur images ; phase 4.",
+      notes: "Il n'est pas placé comme ancêtre direct." },
+
+    { id: "adrien-naux", name: "Adrien Henry Naux", branch: "dourver", branches: ["dourver"],
+      birth: "", death: "Mort en Crimée, date non retrouvée", places: "",
+      occupation: "Capitaine", proof: "index",
+      facts: [
+        ["Métier", "Capitaine", "index"],
+        ["Mort", "Dit mort en Crimée ; date et circonstances non retrouvées", "index"],
+        ["Parenté", "Présenté comme parent proche, collatéral, de l'épouse", "index"]
+      ],
+      sources: "Phase 4 ; notice Léonore 276003, dossier non ouvert.",
+      notes: "Ne pas le confondre avec Étienne Henry Naux." },
+
+    { id: "mathieu-lalla", name: "Mathieu Lalla", branch: "dourver", branches: ["dourver"],
+      birth: "16 septembre 1801, Porspoder", death: "19 août 1888", places: "Porspoder",
+      occupation: "Capitaine au cabotage", proof: "index",
+      facts: [
+        ["Naissance", "16 septembre 1801 à Porspoder", "index"],
+        ["Décès", "19 août 1888", "index"],
+        ["Métier", "Capitaine au cabotage", "index"],
+        ["Service", "L'arbre dit qu'il a servi sur une poudrière de l'État en 1812 et qu'il est médaillé de Sainte-Hélène", "index"],
+        ["Âge", "Né en 1801, il aurait eu onze ans en 1812 : date, âge ou identité à vérifier", "h"]
+      ],
+      sources: "Arbre scaumont ; rapport des citations militaires.",
+      notes: "Père de Pierre Marie Lalla." }
   ],
 
   lineages: [
@@ -764,7 +811,8 @@ window.JUHUE = {
         { label: "5e génération", ids: ["joseph-dourver", "amelina", "constant", "malgorn-marie", "pierre-lalla", "honorine"] },
         { label: "6e génération", ids: ["etienne-naux", "reine-robert", "jean-malgorn", "michel-prat"] },
         { label: "7e génération", ids: ["sidroine"] },
-        { label: "Oncles et cousin", ids: ["victor-dourver", "louis-desire", "joseph-arthur"] }
+        { label: "Oncles et cousin", ids: ["victor-dourver", "louis-desire", "joseph-arthur"] },
+        { label: "Parents Naux et Lalla", ids: ["etienne-henry-naux", "adrien-naux", "mathieu-lalla"] }
       ]
     }
   ],

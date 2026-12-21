@@ -1,18 +1,69 @@
 (function () {
   const data = window.JUHUE;
   const peopleById = Object.fromEntries(data.people.map((p) => [p.id, p]));
+  const archivesById = Object.fromEntries(data.archives.map((doc) => [doc.id, doc]));
 
   const proofLabel = {
-    acte: "ACTE",
-    imprime: "IMPRIMÉ",
-    index: "INDEX",
-    h: "H",
-    famille: "FAMILLE"
+    acte: "Acte d'archive",
+    imprime: "Source officielle",
+    index: "Relevé d'archive",
+    h: "À confirmer",
+    famille: "Confirmé en famille"
   };
 
-  function badge(proof) {
+  const sheetBranch = {
+    juhue: "Branche Juhué",
+    leduc: "Branche Le Duc",
+    morvan: "Branche Morvan",
+    dourver: "Branche Dourver"
+  };
+
+  const proofExplain = {
+    acte: "Fait lu sur une pièce d'archive. Le scan de cette pièce n'est pas dans la galerie du site ; la référence exacte suit.",
+    imprime: "Ouvrage, notice officielle, presse ou site de référence. L'acte sous-jacent n'a pas toujours été rouvert ici.",
+    index: "Fichier, arbre ou index qui cite parfois un acte, sans que l'image ait été ouverte dans ce dossier.",
+    h: "Rapprochement probable, conflit de dates, ou lien encore à prouver sur pièce.",
+    famille: "Identité indiquée par Mathieu, sans acte consulté dans ce dossier."
+  };
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function mention(proof, source, archiveId) {
     const key = proofLabel[proof] ? proof : "index";
-    return `<span class="badge ${key}">${proofLabel[key] || proof}</span>`;
+    const archiveAttr = archiveId && archivesById[archiveId] ? ` data-archive="${escapeHtml(archiveId)}"` : "";
+    const sourceText = source || proofExplain[key];
+    return `<button type="button" class="source-mention" data-proof="${key}"${archiveAttr} data-source="${escapeHtml(sourceText)}">${proofLabel[key]}</button>`;
+  }
+
+  function yearOf(value) {
+    const match = String(value || "").match(/\b(1[6-9]\d{2}|20\d{2})\b/);
+    return match ? match[1] : "";
+  }
+
+  function lifespan(person) {
+    const birth = yearOf(person.birth);
+    const death = yearOf(person.death);
+    if (birth && death) return `${birth} – ${death}`;
+    if (birth) return birth;
+    if (death) return death;
+    if (person.birth || person.death) return [person.birth, person.death].filter(Boolean).join(" — ");
+    return "Dates non données";
+  }
+
+  function archiveForFact(person, label, proof) {
+    if (proof !== "acte" || !person.archive || !archivesById[person.archive]) return "";
+    const key = label.toLowerCase();
+    if (person.archive === "brest-1918") return key.includes("matricule") ? person.archive : "";
+    if (key.includes("naissance") || key.includes("âge") || key.includes("nom et âge") || key.includes("parents") || key.includes("métier en 1853")) {
+      return person.archive;
+    }
+    return "";
   }
 
   const navToggle = document.querySelector(".nav-toggle");
@@ -30,8 +81,11 @@
 
   const treeBoard = document.querySelector("#tree-board");
   const detail = document.querySelector("#person-detail");
+  const backdrop = document.querySelector("#sheet-backdrop");
+  const sourcePop = document.querySelector("#source-pop");
   const search = document.querySelector("#tree-search");
   let treeBranch = "all";
+  let openPersonId = "";
 
   function personMatches(person, query) {
     if (!query) return true;
@@ -50,46 +104,75 @@
           .map((id) => peopleById[id])
           .filter((person) => person && personMatches(person, query))
           .map((person) => {
-            const dates = [person.birth, person.death].filter(Boolean).join(" — ");
-            return `<button class="person" type="button" data-person="${person.id}" aria-expanded="false">
-              <strong>${person.name}</strong>
-              <small>${dates || "Dates non données"}</small>
-              ${person.occupation ? `<span class="metier">${person.occupation}</span>` : ""}
-              ${badge(person.proof)}
+            const expanded = person.id === openPersonId;
+            return `<button class="ancestor" type="button" data-person="${person.id}" aria-expanded="${expanded}">
+              <strong>${escapeHtml(person.name)}</strong>
+              <small>${escapeHtml(lifespan(person))}</small>
+              ${person.occupation ? `<span class="metier">${escapeHtml(person.occupation)}</span>` : ""}
             </button>`;
           }).join("");
         if (!cards) return "";
-        return `<div class="gen"><div class="gen-label">${gen.label}</div><div class="people">${cards}</div></div>`;
+        return `<li class="pedigree-gen"><p class="pedigree-label">${escapeHtml(gen.label)}</p><div class="pedigree-people">${cards}</div></li>`;
       }).join("");
       if (!generations.trim()) {
-        return `<article class="lineage"><h3>${line.title}</h3><p>Aucun résultat pour cette recherche.</p></article>`;
+        return `<article class="pedigree" data-branch="${line.id}"><header class="pedigree-head"><h3>${escapeHtml(line.title)}</h3><p>Aucun résultat pour cette recherche.</p></header></article>`;
       }
-      return `<article class="lineage"><h3>${line.title}</h3><p>${line.intro}</p>${generations}</article>`;
+      return `<article class="pedigree" data-branch="${line.id}">
+        <header class="pedigree-head">
+          <h3>${escapeHtml(line.title)}</h3>
+          <p>${escapeHtml(line.intro)}</p>
+        </header>
+        <ol class="pedigree-line">${generations}</ol>
+      </article>`;
     }).join("");
+  }
+
+  function closeSheet() {
+    openPersonId = "";
+    detail.hidden = true;
+    backdrop.hidden = true;
+    detail.innerHTML = "";
+    document.body.style.overflow = "";
+    treeBoard.querySelectorAll(".ancestor").forEach((btn) => btn.setAttribute("aria-expanded", "false"));
   }
 
   function showPerson(id) {
     const person = peopleById[id];
     if (!person) return;
-    const rows = person.facts.map(([label, value, proof]) =>
-      `<dt>${label}</dt><dd>${value} ${badge(proof)}</dd>`
-    ).join("");
+    closePop();
+    openPersonId = id;
+    const rows = person.facts.map(([label, value, proof]) => {
+      const archiveId = archiveForFact(person, label, proof);
+      const source = archiveId
+        ? archivesById[archiveId].meta
+        : `${person.name} — ${label}. ${person.sources}`;
+      return `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)} ${mention(proof, source, archiveId)}</dd>`;
+    }).join("");
     detail.hidden = false;
+    backdrop.hidden = false;
     detail.innerHTML = `
-      <h3>${person.name}</h3>
-      <p>${badge(person.proof)} ${person.occupation ? "· " + person.occupation : ""}</p>
+      <div class="sheet-top">
+        <p class="sheet-kicker">${escapeHtml(sheetBranch[person.branch] || "")}</p>
+        <button class="sheet-close" type="button" id="sheet-close">Fermer</button>
+      </div>
+      <h3 id="sheet-title">${escapeHtml(person.name)}</h3>
+      <p class="sheet-meta">${person.occupation ? `<span>${escapeHtml(person.occupation)}</span>` : ""}${mention(person.proof, person.sources, person.proof === "acte" ? person.archive : "")}</p>
       <dl>
-        ${person.birth ? `<dt>Naissance</dt><dd>${person.birth}</dd>` : ""}
-        ${person.death ? `<dt>Décès</dt><dd>${person.death}</dd>` : ""}
-        ${person.places ? `<dt>Lieux</dt><dd>${person.places}</dd>` : ""}
+        ${person.birth ? `<dt>Naissance</dt><dd>${escapeHtml(person.birth)}</dd>` : ""}
+        ${person.death ? `<dt>Décès</dt><dd>${escapeHtml(person.death)}</dd>` : ""}
+        ${person.places ? `<dt>Lieux</dt><dd>${escapeHtml(person.places)}</dd>` : ""}
         ${rows}
-        <dt>Sources</dt><dd>${person.sources}</dd>
-        ${person.notes ? `<dt>Notes</dt><dd>${person.notes}</dd>` : ""}
+        <dt>Sources</dt><dd>${escapeHtml(person.sources)}</dd>
+        ${person.notes ? `<dt>Notes</dt><dd>${escapeHtml(person.notes)}</dd>` : ""}
       </dl>`;
-    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    treeBoard.querySelectorAll(".person").forEach((btn) => {
+    detail.setAttribute("role", "dialog");
+    detail.setAttribute("aria-modal", "true");
+    detail.setAttribute("aria-labelledby", "sheet-title");
+    if (window.matchMedia("(max-width: 900px)").matches) document.body.style.overflow = "hidden";
+    treeBoard.querySelectorAll(".ancestor").forEach((btn) => {
       btn.setAttribute("aria-expanded", String(btn.dataset.person === id));
     });
+    document.querySelector("#sheet-close").focus();
   }
 
   document.querySelectorAll("[data-tree-branch]").forEach((btn) => {
@@ -106,19 +189,23 @@
     const btn = event.target.closest("[data-person]");
     if (btn) showPerson(btn.dataset.person);
   });
+  backdrop.addEventListener("click", closeSheet);
+  detail.addEventListener("click", (event) => {
+    if (event.target.closest("#sheet-close")) closeSheet();
+  });
   renderTree();
 
   const archivesList = document.querySelector("#archives-list");
   archivesList.innerHTML = data.archives.map((doc) => `
     <article class="archive">
       <figure>
-        <img src="${doc.image}" alt="${doc.alt}" data-lightbox="${doc.image}" data-caption="${doc.title}">
-        <figcaption>${doc.meta} ${badge(doc.proof)}</figcaption>
+        <img src="${doc.image}" alt="${escapeHtml(doc.alt)}" data-lightbox="${doc.image}" data-archive="${doc.id}" data-caption="${escapeHtml(doc.title)}">
+        <figcaption>${escapeHtml(doc.meta)} ${mention(doc.proof, doc.meta, doc.id)}</figcaption>
       </figure>
       <div class="body">
-        <h3>${doc.title}</h3>
-        <p>${doc.meta}</p>
-        <div class="transcript">${doc.transcript}</div>
+        <h3>${escapeHtml(doc.title)}</h3>
+        <p>${escapeHtml(doc.meta)}</p>
+        <div class="transcript">${escapeHtml(doc.transcript)}</div>
       </div>
     </article>
   `).join("");
@@ -151,9 +238,9 @@
           fillColor: markerColor(place),
           fillOpacity: 0.92
         }).addTo(map);
-        const items = place.events.map((event) => `<li>${event}</li>`).join("");
+        const items = place.events.map((event) => `<li>${escapeHtml(event)}</li>`).join("");
         const branchNames = place.branches.map((b) => data.branches[b]).join(" · ");
-        marker.bindPopup(`<h4>${place.name}</h4><p>${branchNames}</p><ul>${items}</ul>`);
+        marker.bindPopup(`<h4>${escapeHtml(place.name)}</h4><p>${escapeHtml(branchNames)}</p><ul>${items}</ul>`);
         markers.push(marker);
       });
   }
@@ -199,6 +286,8 @@
   const lightbox = document.querySelector("#lightbox");
   const lightboxImage = document.querySelector("#lightbox-image");
   const lightboxCaption = document.querySelector("#lightbox-caption");
+  const lightboxBody = document.querySelector("#lightbox-body");
+  const lightboxTranscript = document.querySelector("#lightbox-transcript");
   const stage = document.querySelector("#lightbox-stage");
   let scale = 1;
   let tx = 0;
@@ -211,12 +300,15 @@
     lightboxImage.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${scale})`;
   }
 
-  function openLightbox(src, caption, alt) {
+  function openLightbox(src, caption, alt, transcript) {
+    closePop();
     lightbox.hidden = false;
     lightbox.classList.add("open");
     lightboxImage.src = src;
     lightboxImage.alt = alt || caption || "";
     lightboxCaption.textContent = caption || "";
+    lightboxTranscript.textContent = transcript || "";
+    lightboxBody.classList.toggle("no-transcript", !transcript);
     scale = 1;
     tx = 0;
     ty = 0;
@@ -235,18 +327,74 @@
     document.querySelector("#lightbox-close").focus();
   }
 
+  function openArchive(id) {
+    const doc = archivesById[id];
+    if (!doc) return false;
+    openLightbox(doc.image, doc.title, doc.alt, doc.transcript);
+    return true;
+  }
+
   function closeLightbox() {
     lightbox.classList.remove("open");
     lightbox.hidden = true;
     lightboxImage.src = "";
-    document.body.style.overflow = "";
+    lightboxTranscript.textContent = "";
+    document.body.style.overflow = detail.hidden ? "" : (window.matchMedia("(max-width: 900px)").matches ? "hidden" : "");
+  }
+
+  function closePop() {
+    sourcePop.hidden = true;
+    sourcePop.innerHTML = "";
+  }
+
+  function placePop(btn) {
+    const rect = btn.getBoundingClientRect();
+    sourcePop.hidden = false;
+    const width = sourcePop.offsetWidth;
+    const height = sourcePop.offsetHeight;
+    let left = Math.min(rect.left, window.innerWidth - width - 12);
+    let top = rect.bottom + 8;
+    if (top + height > window.innerHeight - 12) top = Math.max(12, rect.top - height - 8);
+    sourcePop.style.left = `${Math.max(12, left)}px`;
+    sourcePop.style.top = `${top}px`;
+  }
+
+  function showSource(btn) {
+    const archiveId = btn.dataset.archive;
+    if (archiveId && openArchive(archiveId)) return;
+    const key = proofLabel[btn.dataset.proof] ? btn.dataset.proof : "index";
+    sourcePop.innerHTML = `
+      <button class="source-pop-close" type="button" id="source-pop-close">Fermer</button>
+      <strong>${proofLabel[key]}</strong>
+      <p>${escapeHtml(proofExplain[key])}</p>
+      <p>${escapeHtml(btn.dataset.source || "Référence non précisée dans cette mention.")}</p>`;
+    placePop(btn);
+    document.querySelector("#source-pop-close").focus();
   }
 
   document.body.addEventListener("click", (event) => {
+    const mentionBtn = event.target.closest(".source-mention");
+    if (mentionBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      showSource(mentionBtn);
+      return;
+    }
+    if (!sourcePop.hidden && !event.target.closest("#source-pop")) closePop();
     const img = event.target.closest("[data-lightbox]");
     if (!img) return;
-    openLightbox(img.dataset.lightbox, img.dataset.caption, img.alt);
+    const archiveId = img.dataset.archive;
+    if (archiveId && archivesById[archiveId]) {
+      openArchive(archiveId);
+      return;
+    }
+    openLightbox(img.dataset.lightbox, img.dataset.caption, img.alt, "");
   });
+
+  sourcePop.addEventListener("click", (event) => {
+    if (event.target.closest("#source-pop-close")) closePop();
+  });
+
   document.querySelector("#lightbox-close").addEventListener("click", closeLightbox);
   document.querySelector("#zoom-in").addEventListener("click", () => {
     scale = Math.min(scale + 0.25, 6);
@@ -283,6 +431,12 @@
   });
   stage.addEventListener("pointerup", () => { dragging = false; });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+    if (event.key !== "Escape") return;
+    if (lightbox.classList.contains("open")) closeLightbox();
+    else if (!sourcePop.hidden) closePop();
+    else if (!detail.hidden) closeSheet();
+  });
+  window.addEventListener("resize", () => {
+    if (!sourcePop.hidden) closePop();
   });
 })();

@@ -41,7 +41,7 @@
       <div class="hero-inner">
         <p class="kicker">Dossier familial · décembre 2026</p>
         <h1>L'ascendance de Mathieu Juhué</h1>
-        <p class="lead">Quatre branches, de la Normandie au Finistère, suivies dans les actes, les index et les imprimés. Chaque fait porte son niveau de preuve.</p>
+        <p class="lead">Quatre branches, de la Normandie au Finistère. Chaque récit s'appuie sur un acte, un relevé, une source publiée ou un souvenir de famille.</p>
         <p class="hero-caption">Illustration d'évocation — bocage normand, XVIIe–XVIIIe siècle. Ce n'est ni un acte, ni une vue d'un lieu identifié de la famille.</p>
       </div>
     </section>
@@ -54,27 +54,27 @@
         </div>
         <div class="legend">
           <article>
-            <span class="badge acte">ACTE</span>
-            <h3>Lu sur l'image</h3>
-            <p>Fait lu sur l'image d'un acte ou d'une table, ou confirmé sur acte par Nicolas.</p>
+            <button type="button" class="source-mention" data-proof="acte" data-source="Un acte d'archive est une pièce lue sur l'image : extrait de naissance, table, ou état de services. Quand le scan est dans la galerie, la mention l'ouvre. Sinon, le clic affiche la référence.">Acte d'archive</button>
+            <h3>Lu sur la pièce</h3>
+            <p>Fait lu sur l'image d'un acte, d'une table ou d'un dossier, ou confirmé sur acte par Nicolas.</p>
           </article>
           <article>
-            <span class="badge imprime">IMPRIMÉ</span>
+            <button type="button" class="source-mention" data-proof="imprime" data-source="Une source officielle ou publiée est un ouvrage, une notice, le Journal officiel, la presse ou un site de référence. L'acte sous-jacent n'a pas toujours été rouvert ici.">Source officielle</button>
             <h3>Publication</h3>
-            <p>Ouvrage, notice officielle, presse ou site de référence, sans relecture de l'acte sous-jacent.</p>
+            <p>Ouvrage, notice officielle, presse ou site de référence.</p>
           </article>
           <article>
-            <span class="badge index">INDEX</span>
+            <button type="button" class="source-mention" data-proof="index" data-source="Un relevé d'archive est un fichier, un arbre ou un index qui cite parfois un acte, sans que l'image ait été ouverte dans ce dossier.">Relevé d'archive</button>
             <h3>Relevé ou arbre</h3>
-            <p>Fichier INSEE, arbre Geneanet ou relevé qui cite parfois un acte, sans que l'image ait été ouverte ici.</p>
+            <p>Fichier des décès, arbre ou relevé communal.</p>
           </article>
           <article>
-            <span class="badge h">H</span>
+            <button type="button" class="source-mention" data-proof="h" data-source="À confirmer : rapprochement probable, conflit de dates, ou lien encore à prouver sur pièce.">À confirmer</button>
             <h3>Hypothèse</h3>
-            <p>Rapprochement probable, conflit non tranché, ou lien encore à prouver.</p>
+            <p>Rapprochement probable, ou conflit non tranché.</p>
           </article>
         </div>
-        <p style="margin-top:1rem;color:var(--ink-soft)">La mention <span class="badge famille">FAMILLE</span> désigne une identité confirmée par Mathieu, sans acte consulté dans ce dossier.</p>
+        <p style="margin-top:1rem;color:var(--ink-soft)">La mention <button type="button" class="source-mention" data-proof="famille" data-source="Confirmé en famille : identité donnée par Mathieu, sans acte consulté dans ce dossier.">Confirmé en famille</button> désigne ce que Mathieu a lui-même indiqué.</p>
       </div>
     </section>
 
@@ -127,7 +127,7 @@
           <h2>Arbre de l'ascendance</h2>
           <p>Filtrez une branche, cherchez un nom, puis ouvrez une fiche pour les dates, le métier, les sources et le niveau de preuve.</p>
         </div>
-        <div class="toolbar" role="group" aria-label="Filtrer l'arbre par branche">
+        <div class="toolbar tree-toolbar" role="group" aria-label="Filtrer l'arbre par branche">
           <button class="chip" type="button" data-tree-branch="all" aria-pressed="true">Toutes</button>
           <button class="chip" type="button" data-tree-branch="juhue" aria-pressed="false">Juhué / Leroux</button>
           <button class="chip" type="button" data-tree-branch="leduc" aria-pressed="false">Le Duc / Lachasse</button>
@@ -136,7 +136,6 @@
           <input class="search" id="tree-search" type="search" placeholder="Chercher un ancêtre, un lieu, un métier" aria-label="Chercher dans l'arbre">
         </div>
         <div class="tree-board" id="tree-board"></div>
-        <article class="panel detail" id="person-detail" hidden></article>
       </div>
     </section>
 
@@ -169,58 +168,91 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Figures et récits</h2>
-          <p>Ces pages suivent les rapports. Les illustrations d'époque servent seulement d'évocation.</p>
+          <p>Quatre branches, racontées à partir des seuls rapports. Les illustrations d'époque servent seulement d'évocation. Les mentions en italique ouvrent la source.</p>
         </div>
         <div class="stories">
           <article class="story">
+            <img src="public/illustrations/bocage-normand-xvii-xviii.jpg" alt="Illustration d'évocation du bocage normand">
+            <div class="body">
+              <p class="evo">Illustration d'évocation · branche Juhué</p>
+              <h3>Du bocage au bourg d'Oisseau</h3>
+              <p>La ligne connue ne commence pas à Barenton, mais plus au sud, entre le Mortainais et le Passais. Jean Anne Juhué, sabotier, naît en 1765 à Savigny-le-Vieux et meurt en 1826 à Saint-Cyr-du-Bailleul. Son second mariage, le 19 janvier 1799 à Passais, écrit le nom « Juhés ». <button type="button" class="source-mention" data-proof="index" data-source="Arbres nanybol1, genea50com, jpm095 et amongodin. Le mariage de 1799 est cité d'après une vue des Archives de l'Orne, non rouverte ici.">Relevé d'archive</button></p>
+              <p>Son fils Jean Mathurin est menuisier. Le 19 septembre 1829, à six heures du soir, il se présente à Oisseau, âgé de vingt-cinq ans, domicilié au bourg, et déclare la naissance d'Émile Désiré, né la veille au matin. La mère est Françoise Le Roux. Les témoins sont Pierre Le Roux, laboureur, oncle de l'enfant, et Mathurin Gallouin, maréchal. <button type="button" class="source-mention" data-proof="acte" data-archive="emile-1829" data-source="Acte de naissance d'Émile Désiré Juhué, Oisseau, 19 septembre 1829, registre 4 E 201/29, vue 54.">Acte d'archive</button></p>
+              <p>Émile meurt à Barenton le 29 septembre 1871, huit mois après la naissance de Louis Marie. Celui-ci est cultivateur en 1896, puis cafetier à Mortain. Il épouse Sidonie Leroux, couturière, le 28 septembre 1896 à Bion. <button type="button" class="source-mention" data-proof="index" data-source="Arbres genea50com et nanybol1. Le décès d'Émile est cité « AD50 vue 205/320 », non rouvert ici.">Relevé d'archive</button> Plus haut, François Juhué meurt à Torchamp en 1806. Son rattachement au François né à Moulines en 1737 reste à confirmer. <button type="button" class="source-mention" data-proof="h" data-source="Hypothèse forte du rapport de la phase 3 : même prénom, même épouse Jeanne Guimond, même décès à Torchamp en 1806. Le mariage n'a pas été retrouvé.">À confirmer</button></p>
+            </div>
+          </article>
+
+          <article class="story">
             <img src="public/illustrations/ecole-village-normandie-debut-xx.jpg" alt="Illustration d'évocation d'une école normande au début du XXe siècle">
             <div class="body">
-              <p class="evo">Illustration d'évocation</p>
+              <p class="evo">Illustration d'évocation · branche Juhué</p>
               <h3>Louis Juhué, instituteur et résistant</h3>
-              <p>Louis Albert Marie Juhué naît le 22 mai 1900 à Mortain <span class="badge index">INDEX</span>. Il est nommé instituteur à Cuves le 28 juillet 1934, puis directeur de l'école de garçons de Coulouvray-Boisbenâtre en octobre 1934, selon un arbre qui cite <em>L'Ouest-Éclair</em> <span class="badge index">INDEX</span>.</p>
-              <p>Wikimanche, d'après Jacques Lejamtel, le présente comme résistant de la Manche <span class="badge imprime">IMPRIMÉ</span>. En mars et avril 1943, il héberge des réfractaires au STO, distribue des feuilles et des cartes d'alimentation, diffuse des tracts. Après l'arrestation de Robert Colléate, il contacte Léon Pinel ; il est rattaché par Arsène Paris. De juin à août 1944, il diffuse les nouvelles de la radio et aide des prisonniers russes évadés. Louis Pétri, « Commandant Tanguy », atteste en octobre 1944 : « Patriote fervent, a apporté une aide entièrement désintéressée à la Résistance ».</p>
-              <p>Il meurt le 10 février 1981 à Granville <span class="badge index">INDEX</span>. Aucun dossier homologué n'apparaît à son nom dans l'index SHD GR 16 P.</p>
+              <p>Louis Albert Marie Juhué naît le 22 mai 1900 à Mortain, fils de Louis Marie et de Sidonie. <button type="button" class="source-mention" data-proof="index" data-source="Fichier des décès INSEE, acte de décès n° 36 à Granville ; naissance confirmée par la même correspondance de nom, prénoms, date et lieu.">Relevé d'archive</button> Un arbre, citant <em>L'Ouest-Éclair</em>, le dit nommé instituteur à Cuves le 28 juillet 1934, puis directeur de l'école de garçons de Coulouvray-Boisbenâtre en octobre. <button type="button" class="source-mention" data-proof="index" data-source="Arbre nanybol1, qui cite L'Ouest-Éclair des 25 et 28 juillet 1934. Les articles n'ont pas été ouverts.">Relevé d'archive</button></p>
+              <p>Wikimanche, d'après Jacques Lejamtel, le présente comme résistant. En mars et avril 1943, il héberge des réfractaires au STO, distribue des cartes d'alimentation, diffuse des tracts. Après l'arrestation de Robert Colléate, il contacte Léon Pinel ; Arsène Paris le rattache au réseau. De juin à août 1944, il diffuse les nouvelles de la radio et aide des prisonniers russes évadés. <button type="button" class="source-mention" data-proof="imprime" data-source="Wikimanche, notice Louis Juhué, d'après Jacques Lejamtel, La résistance des humbles, juillet 2025, p. 251-252.">Source officielle</button></p>
+              <p>En octobre 1944, Louis Pétri, « Commandant Tanguy », écrit : « Patriote fervent, a apporté une aide entièrement désintéressée à la Résistance. » Aucune décoration n'a été trouvée, et l'index des dossiers homologués ne contient pas son nom. Il meurt le 10 février 1981 à Granville. Son frère Marcel Auguste, ouvrier charcutier, s'est marié à Paris 18e le 17 février 1927. <button type="button" class="source-mention" data-proof="acte" data-archive="paris-1927" data-source="Table décennale de Paris 18e, 1923-1932 : Juhué, Marcel Auguste Marie, 17 février 1927.">Acte d'archive</button></p>
             </div>
           </article>
 
           <article class="story">
             <img src="public/illustrations/ecole-village-normandie-debut-xx.jpg" alt="Illustration d'évocation d'un village normand au début du XXe siècle">
             <div class="body">
-              <p class="evo">Illustration d'évocation</p>
-              <h3>René Le Duc, tombé à Chilly</h3>
-              <p>René Le Duc naît le 11 octobre 1881 à Condé-sur-Vire <span class="badge index">INDEX</span>. Employé de commerce, il épouse le 4 février 1910 Marie Eugénie Joséphine Lachasse, institutrice à Carentan. Leur fille Renée naît le 28 décembre 1910.</p>
-              <p>Il arrive au corps le 12 août 1914 et devient adjudant-chef en avril 1916. Les arbres le disent tué à l'ennemi le 4 septembre 1916 à Chilly, mort pour la France, inhumé à Maucourt <span class="badge index">INDEX</span>. L'<em>Historique du 136e régiment d'infanterie</em> de 1920 inscrit « Leduc René, adjudant » parmi les tués des combats de Chilly, Maucourt et Chaulnes <span class="badge imprime">IMPRIMÉ</span>. Le même jour, le régiment attaque le sud de Chilly.</p>
-              <p>Une citation reprise par un arbre parle d'un sous-officier « tombé glorieusement pour la France en assurant crânement sa mission d'adjoint au chef de bataillon au cours de l'attaque de Chilly » <span class="badge index">INDEX</span>. La fiche Mémoire des Hommes reste à ouvrir.</p>
+              <p class="evo">Illustration d'évocation · branche Le Duc</p>
+              <h3>René Le Duc, de Condé-sur-Vire à Chilly</h3>
+              <p>René Le Duc naît le 11 octobre 1881 à Condé-sur-Vire, à La Mautelière. Les arbres le disent élevé par un oncle Bucaille, instituteur à Torigni-sur-Vire. Employé de commerce, il épouse le 4 février 1910 Marie Eugénie Joséphine Lachasse, institutrice à Carentan. Leur fille Renée naît le 28 décembre suivant. <button type="button" class="source-mention" data-proof="index" data-source="Arbres papiercrepon, nanybol1 et fanettes. Le métier d'employé de commerce est donné pour 1901 et pour le mariage de 1910.">Relevé d'archive</button></p>
+              <p>Il arrive au corps le 12 août 1914 et devient adjudant-chef en avril 1916. Le 4 septembre, après six jours de préparation d'artillerie, le 136e régiment d'infanterie attaque le sud de Chilly. L'historique de 1920 raconte une progression « sans un cri », dans un ordre et un calme parfaits, et la prise de trois lignes de tranchées en moins d'une heure. Le livre d'or inscrit « Leduc René, adjudant » parmi les sous-officiers morts. <button type="button" class="source-mention" data-proof="imprime" data-source="Historique du 136e régiment d'infanterie, Rennes, imprimerie Oberthur, 1920. Le grade y est « adjudant » ; les arbres disent adjudant-chef.">Source officielle</button></p>
+              <p>La citation reprise d'après sa fiche matricule dit : « Sous officier d'un calme et d'une bravoure qui ne se sont jamais démentis depuis le début de la campagne. Tombé glorieusement pour la France en assurant crânement sa mission d'adjoint au chef de bataillon au cours de l'attaque de Chilly. » <button type="button" class="source-mention" data-proof="index" data-source="Transcription de la matricule des Archives de la Manche, reprise par les arbres papiercrepon et nanybol1. La fiche Mémoire des Hommes n'a pas été ouverte.">Relevé d'archive</button> Les arbres le disent mort pour la France le 4 septembre 1916, inhumé à Maucourt, tombe 1340, et inscrit au monument de Carentan. Renée, sa fille, épouse plus tard Louis Juhué. Georges Le Duc, père de René, est le cousin germain du sculpteur Arthur Jacques Le Duc.</p>
+            </div>
+          </article>
+
+          <article class="story plain">
+            <div class="body">
+              <p class="evo">Branche Le Duc · cousin</p>
+              <h3>Arthur Jacques Le Duc, sculpteur</h3>
+              <p>Arthur Jacques Le Duc naît le 27 mars 1848 à Torigny-sur-Vire, fils de Charles Le Duc, notaire, et de Maria Le More. Il est petit-fils de Joachim Le Duc, marchand de bestiaux, et cousin germain de Georges, père de René. Il n'est pas un ancêtre direct de Mathieu. <button type="button" class="source-mention" data-proof="imprime" data-source="Wikimanche et Wikipédia pour la biographie ; arbre nanybol1 pour la parenté avec Joachim et Georges.">Source officielle</button></p>
+              <p>Sculpteur, il est maire d'Asnières-en-Bessin dès 1893, conseiller général d'Isigny de 1904 à 1918, et chevalier de la Légion d'honneur en 1906. Il meurt le 14 février 1918 à Antibes. La planche fournie porte son nom ; le buste photographié est celui de sa tombe au cimetière Saint-Gabriel, à Caen. L'identification du portrait de la planche repose sur ce titre. <button type="button" class="source-mention" data-proof="h" data-source="Le rapport de la phase 4 indique que l'identification du portrait repose sur le titre de la planche.">À confirmer</button></p>
             </div>
           </article>
 
           <article class="story">
             <img src="public/illustrations/port-douanes-finistere-fin-xix.jpg" alt="Illustration d'évocation d'un port breton et d'un poste de douane">
             <div class="body">
-              <p class="evo">Illustration d'évocation</p>
-              <h3>Les Dourver, douaniers et marins</h3>
-              <p>En 1853 et 1855, Joseph Marie Dourver se présente à Fouesnant comme sous-brigadier des douanes à Beg-Meil <span class="badge acte">ACTE</span>. Les extraits de naissance de ses fils Victor Marie et Louis Désiré Marie le disent âgé de 34 puis 35 ans, et nomment son épouse Marie Jeanne Naux.</p>
-              <p>Les relevés le montrent préposé des douanes à Quimper en 1847, puis patron et sous-patron des douanes à Camaret en 1860-1861 <span class="badge index">INDEX</span>. Il meurt le 24 décembre 1866. Son fils Étienne Marie, né à Saint-Martin-des-Champs en 1866, est 2e maître fourrier de la Marine en 1895.</p>
-              <p>Les oncles de Marcel, Victor Marie et Louis Désiré Marie, font carrière dans la Marine et reçoivent la Légion d'honneur <span class="badge imprime">IMPRIMÉ</span>. Marcel Victor, ajusteur puis représentant de commerce, figure sur la table militaire de Brest sous le matricule 3041 <span class="badge acte">ACTE</span>. Sa fille Anne naît à Nancy en 1928 ; la cause de ce séjour n'est pas établie.</p>
+              <p class="evo">Illustration d'évocation · branche Dourver</p>
+              <h3>Joseph Marie, douanier à Beg-Meil</h3>
+              <p>En mars 1853, Joseph Marie Dourver a trente-quatre ans. Il est sous-brigadier des douanes au poste de Beg-Meil, et déclare à Fouesnant la naissance de son fils Victor Marie. Deux ans plus tard, il a trente-cinq ans et déclare Louis Désiré Marie, né au port de Beg-Meil. Son épouse est Marie Jeanne Naux. <button type="button" class="source-mention" data-proof="acte" data-archive="victor" data-source="Extrait de naissance de Victor Marie Dourver, Fouesnant, 1853, dossier Léonore 120428.">Acte d'archive</button></p>
+              <p>Les relevés le montrent déjà préposé des douanes à Quimper en 1847, puis patron et sous-patron des douanes à Camaret en 1860 et 1861. Il meurt le 24 décembre 1866. Ses parents ne sont pas trouvés. Un Joseph Marie né à Carantec en 1819 reste un candidat, car l'âge ne concorde pas tout à fait. <button type="button" class="source-mention" data-proof="h" data-source="Arbre carole12 : Joseph Marie Dourver né le 7 janvier 1819 à Carantec. Il aurait 36 ans en février 1855, alors que l'acte de Louis Désiré dit 35 ans.">À confirmer</button></p>
+              <p>Leur fils Étienne Marie, né en 1866 à Saint-Martin-des-Champs, est second maître fourrier de la Marine en 1895. Il épouse Jeanne Corbineau à Brest-Recouvrance. Leur fils Marcel Victor naît là le 2 septembre 1898. Ajusteur, puis artilleur, il devient représentant de commerce. La table militaire de Brest lui donne le matricule 3041. <button type="button" class="source-mention" data-proof="acte" data-archive="brest-1918" data-source="Table alphabétique de Brest, classe 1918, cote 1 R 1611, vue 12 : Dourver, Marcel Victor, 3041.">Acte d'archive</button> Mobilisé en 1939 au 50e régiment d'artillerie à Fougères, il est prisonnier le 4 juin 1940 et rapatrié en août 1941. Aucune citation n'a été trouvée pour lui. Sa fille Anne naît à Nancy en 1928 ; la cause de ce séjour n'est pas établie.</p>
             </div>
           </article>
 
           <article class="story">
-            <img src="public/illustrations/cote-finistere-xviii.jpg" alt="Illustration d'évocation d'une côte du Finistère au XVIIIe siècle">
+            <img src="public/illustrations/cote-finistere-xviii.jpg" alt="Illustration d'évocation d'une côte du Finistère">
             <div class="body">
-              <p class="evo">Illustration d'évocation</p>
-              <h3>Étienne Naux, de l'Yonne à la Bretagne</h3>
-              <p>Amélina Marie Jeanne Naux naît le 1er mars 1828 à Plouarzel <span class="badge index">INDEX</span>. Son père, Étienne Naux, naît le 19 mars 1774 à Esnon, dans l'Yonne. L'arbre le dit canonnier de marine, puis lieutenant des Douanes royales au poste de Port-Paul, et douanier.</p>
-              <p>Il épouse Reine Nicole Robert à Brest le 26 janvier 1807. Son propre père, Sidroine Naux, né en 1727 à Brienon-sur-Armançon, est dit domestique. La famille est donc d'origine bourguignonne avant son attache brestoise. Le chemin exact vers la Marine ou les Douanes reste une hypothèse <span class="badge h">H</span>.</p>
+              <p class="evo">Illustration d'évocation · oncles Dourver</p>
+              <h3>Victor et Louis, mousses devenus officiers</h3>
+              <p>Victor Marie Dourver entre comme mousse le 29 mars 1866. Le dossier de la Légion d'honneur suit des campagnes de 1870-71, les mers de Chine, Madagascar, l'expédition des Marquises en 1873, puis un tour du monde sur le Tage. Lieutenant de vaisseau, il est chevalier par décret du 12 juillet 1893 et reçu à Brest le 5 août. <button type="button" class="source-mention" data-proof="acte" data-source="Dossier Léonore de Victor Marie Dourver, notice 120428, cote 19800035/255, dossier 33960, lu sur images selon le rapport des citations militaires.">Acte d'archive</button></p>
+              <p>Le même dossier porte quatre observations : félicitations en septembre 1890 pour des notes sur la côte ouest d'Afrique ; félicitations en avril 1894 pour les postes photo-électriques du Goulet de Brest ; remerciements en juin 1897 pour une étude sur la torpille automatique ; félicitations en juillet 1905 pour l'hydrographie de la baie de la Sude, en Crète. Il commande alors le Condor pendant l'insurrection crétoise. Capitaine de frégate, directeur du Service de la Flotte à Sidi-Abdallah, il est fait officier par décret du 29 décembre 1907 et reçu à Bizerte le 27 janvier 1908. En décembre 1954, la Grande Chancellerie tamponne le dossier « CENTENAIRE ». Il meurt le même mois, à 101 ans. Aucun portrait n'est dans le dossier.</p>
+              <p>Son frère Louis Désiré Marie, né le 1er février 1855, est mousse en 1868. Premier maître de timonerie sur le Trident, il reçoit la Médaille militaire par décret du 8 juillet 1884. Lieutenant de vaisseau, il est fait chevalier le 11 juillet 1895 et reçu à Toulon le 28 juillet, à bord du Neptune. <button type="button" class="source-mention" data-proof="acte" data-source="Dossier Léonore de Louis Désiré Marie Dourver, notice 120426, cote 19800035/135, dossier 17067, lu sur images selon le rapport des citations militaires.">Acte d'archive</button> Il meurt à Lanildut le 13 décembre 1947. Leur neveu Joseph Victor Arthur, né à Kerdréver en 1884, est officier d'artillerie, blessé en août 1916 et en avril 1917, puis maire de Lanildut de 1945 à 1947. <button type="button" class="source-mention" data-proof="imprime" data-source="Wikipédia, article Lanildut, pour le mandat de maire ; arbre scaumont pour la carrière et les blessures.">Source officielle</button></p>
+            </div>
+          </article>
+
+          <article class="story">
+            <img src="public/illustrations/cote-finistere-xviii.jpg" alt="Illustration d'évocation d'une côte bretonne au XVIIIe siècle">
+            <div class="body">
+              <p class="evo">Illustration d'évocation · Naux, Porspoder et Marine</p>
+              <h3>Les Naux, de l'Yonne au littoral</h3>
+              <p>Amélina Marie Jeanne Naux naît le 1er mars 1828 à Plouarzel, au Rubian. Elle est ménagère à Camaret, puis vit à Lanildut, où elle meurt en 1923. Son père, Étienne Naux, naît le 19 mars 1774 à Esnon, dans l'Yonne. L'arbre le dit canonnier de marine, puis lieutenant des Douanes royales au poste de Port-Paul. Il épouse Reine Nicole Robert à Brest le 26 janvier 1807, et meurt à Porspoder. <button type="button" class="source-mention" data-proof="index" data-source="Arbre grangerthomas. Le décès d'Étienne est placé à Porspoder entre 1838 et 1858.">Relevé d'archive</button></p>
+              <p>Le grand-père, Sidroine Naux, né en 1727 à Brienon-sur-Armançon, est dit domestique. La famille est donc bourguignonne avant Brest. Le chemin exact vers la Marine ou les Douanes reste à confirmer. <button type="button" class="source-mention" data-proof="h" data-source="Le rapport de la phase 3 présente comme hypothèse l'arrivée à Brest par la Marine ou les Douanes.">À confirmer</button></p>
+              <p>Deux parents proches d'Amélina sont nommés, sans que le degré exact soit établi ici. Étienne Henry Naux, né à Porspoder le 1er mars 1838 et mort le 26 janvier 1897, est pilote de la flotte de première classe. Il est chevalier de la Légion d'honneur par décret du 3 mai 1889, reçu le 23 juin à bord de l'aviso l'Élan. <button type="button" class="source-mention" data-proof="acte" data-source="Dossier Léonore d'Étienne Henry Naux, lu sur images selon le rapport des citations militaires. Notice citée aussi sous le numéro 276004 dans la phase 4.">Acte d'archive</button> Adrien Henry Naux, capitaine, est dit mort en Crimée ; la date et les circonstances n'ont pas été retrouvées. <button type="button" class="source-mention" data-proof="index" data-source="Notice Léonore 276003, cote LH//1977/55. Le dossier n'a pas été ouvert ; la phase 4 le présente comme collatéral de l'épouse Dourver.">Relevé d'archive</button></p>
             </div>
           </article>
 
           <article class="story plain">
             <div class="body">
-              <h3>Autour de ces figures</h3>
-              <p>Aude Morvan-Juhué, née à Casablanca le 4 mai 1954, est inspectrice générale de la jeunesse et des sports et chevalier de l'Ordre national du Mérite <span class="badge imprime">IMPRIMÉ</span>. Elle meurt à Suresnes le 9 avril 2013.</p>
-              <p>Marcel Auguste Marie Juhué, frère de Louis, ouvrier charcutier, se marie à Paris 18e le 17 février 1927 <span class="badge acte">ACTE</span>. Joseph Victor Arthur Dourver, cousin de Marcel, est maire de Lanildut de 1945 à 1947 <span class="badge imprime">IMPRIMÉ</span>.</p>
-              <p>La famille noble Juhé de Barenton, possessionnée au XVe siècle, est attestée par des imprimés <span class="badge imprime">IMPRIMÉ</span>. Aucun lien n'est établi avec François Juhué, mort à Torchamp en 1806 <span class="badge h">H</span>.</p>
+              <p class="evo">Branche Morvan · et alliances de Porspoder</p>
+              <h3>Aude, Julien, et les gens de mer</h3>
+              <p>Julien Morvan naît le 17 septembre 1927 à Lambézellec et meurt à Brest le 29 juin 2005. Ses parents, son métier et la raison d'un séjour lié à Casablanca n'ont pas été trouvés. <button type="button" class="source-mention" data-proof="index" data-source="Fichier des décès INSEE, acte n° 978 à Brest. Aucun arbre public n'a été trouvé.">Relevé d'archive</button> Anne Dourver, née à Nancy en 1928, meurt à Ploemeur en 2022. Que Marie Josèphe Le Coat soit sa mère reste à confirmer par l'acte de naissance. <button type="button" class="source-mention" data-proof="h" data-source="Hypothèse forte : mariage de Marcel en novembre 1926, naissance d'Anne en février 1928, aucun autre mariage connu. Aucun arbre ne cite Anne.">À confirmer</button></p>
+              <p>Aude naît à Casablanca le 4 mai 1954. Directrice régionale de la jeunesse et des sports de Franche-Comté, puis inspectrice générale, elle est nommée chevalier de l'Ordre national du Mérite par décret publié le 15 mai 2010, pour 35 ans d'activités. <button type="button" class="source-mention" data-proof="imprime" data-source="Journal officiel du 15 mai 2010, texte JORFTEXT000022209538, consulté via JORFSearch. Le texte Légifrance n'a pas été relu directement.">Source officielle</button> Elle meurt à Suresnes le 9 avril 2013. Mathieu est son fils. <button type="button" class="source-mention" data-proof="famille" data-source="Mathieu a indiqué l'identité de ses parents et de ses quatre grands-parents.">Confirmé en famille</button></p>
+              <p>Du côté de Porspoder, Pierre Marie Lalla est capitaine au commerce. Son père Mathieu, capitaine au cabotage, est dit médaillé de Sainte-Hélène et avoir servi sur une poudrière de l'État en 1812. Né en 1801, il aurait eu onze ans : la date, l'âge ou l'identité restent à vérifier. <button type="button" class="source-mention" data-proof="h" data-source="Arbre scaumont pour le métier et la médaille. L'anomalie d'âge est relevée par le rapport des citations militaires.">À confirmer</button> Honorine Allançon est institutrice. Michel Marie Prat est maître au cabotage. Ces alliances tiennent au même littoral que les Dourver.</p>
             </div>
           </article>
         </div>
@@ -237,53 +269,54 @@
           <article class="job-group">
             <h3>Terre et village</h3>
             <ul>
-              <li>Jean Mathurin Juhué, menuisier <span class="badge acte">ACTE</span></li>
-              <li>Émile Désiré Juhué, laboureur, cultivateur <span class="badge index">INDEX</span></li>
-              <li>Jean Anne Juhué, sabotier <span class="badge index">INDEX</span></li>
-              <li>François Juhué, sabotier selon un arbre <span class="badge index">INDEX</span></li>
-              <li>François René Juhé, journalier <span class="badge index">INDEX</span></li>
-              <li>Sidonie Leroux, couturière <span class="badge index">INDEX</span></li>
-              <li>Philomène Hamon, domestique <span class="badge index">INDEX</span></li>
-              <li>François Henri Leroux, couvreur et laboureur <span class="badge index">INDEX</span></li>
-              <li>Louis Marie Juhué, cultivateur, receveur de l'octroi, cafetier <span class="badge index">INDEX</span></li>
+              <li>Jean Mathurin Juhué, menuisier</li>
+              <li>Émile Désiré Juhué, laboureur, cultivateur</li>
+              <li>Jean Anne Juhué, sabotier</li>
+              <li>François Juhué, sabotier selon un arbre</li>
+              <li>François René Juhé, journalier</li>
+              <li>Sidonie Leroux, couturière</li>
+              <li>Philomène Hamon, domestique</li>
+              <li>François Henri Leroux, couvreur et laboureur</li>
+              <li>Louis Marie Juhué, cultivateur, receveur de l'octroi, cafetier</li>
             </ul>
           </article>
           <article class="job-group">
             <h3>École, commerce, guerre</h3>
             <ul>
-              <li>Louis Albert Marie Juhué, instituteur et directeur d'école <span class="badge imprime">IMPRIMÉ</span></li>
-              <li>Marie Eugénie Lachasse, institutrice <span class="badge index">INDEX</span></li>
-              <li>Honorine Allançon, institutrice <span class="badge index">INDEX</span></li>
-              <li>René Le Duc, employé de commerce, adjudant-chef <span class="badge index">INDEX</span></li>
-              <li>Marcel Victor Dourver, ajusteur, représentant de commerce <span class="badge index">INDEX</span></li>
-              <li>Aude Morvan, inspectrice générale de la jeunesse et des sports <span class="badge imprime">IMPRIMÉ</span></li>
-              <li>Arthur Jacques Le Duc, sculpteur <span class="badge imprime">IMPRIMÉ</span></li>
-              <li>Nicolas Jean Le Duc, vitrier <span class="badge index">INDEX</span></li>
-              <li>Joachim Le Duc, marchand de bestiaux <span class="badge index">INDEX</span></li>
+              <li>Louis Albert Marie Juhué, instituteur et directeur d'école</li>
+              <li>Marie Eugénie Lachasse, institutrice</li>
+              <li>Honorine Allançon, institutrice</li>
+              <li>René Le Duc, employé de commerce, adjudant-chef</li>
+              <li>Marcel Victor Dourver, ajusteur, représentant de commerce</li>
+              <li>Aude Morvan, inspectrice générale de la jeunesse et des sports</li>
+              <li>Arthur Jacques Le Duc, sculpteur</li>
+              <li>Nicolas Jean Le Duc, vitrier</li>
+              <li>Joachim Le Duc, marchand de bestiaux</li>
             </ul>
           </article>
           <article class="job-group">
             <h3>Douanes et Marine</h3>
             <ul>
-              <li>Joseph Marie Dourver, sous-brigadier des douanes <span class="badge acte">ACTE</span></li>
-              <li>Étienne Naux, canonnier de marine, lieutenant des Douanes <span class="badge index">INDEX</span></li>
-              <li>Étienne Marie Dourver, 2e maître fourrier <span class="badge index">INDEX</span></li>
-              <li>Constant Léopold Corbineau, second maître de timonerie <span class="badge index">INDEX</span></li>
-              <li>Victor Marie Dourver, capitaine de frégate <span class="badge imprime">IMPRIMÉ</span></li>
-              <li>Louis Désiré Marie Dourver, lieutenant de vaisseau <span class="badge imprime">IMPRIMÉ</span></li>
-              <li>Jean Malgorn, journalier aux vivres, sergent de ville <span class="badge index">INDEX</span></li>
-              <li>Marie Jeanne Louise Malgorn, pensionnée de la Marine <span class="badge index">INDEX</span></li>
+              <li>Joseph Marie Dourver, sous-brigadier des douanes</li>
+              <li>Étienne Naux, canonnier de marine, lieutenant des Douanes</li>
+              <li>Étienne Henry Naux, pilote de la flotte de première classe</li>
+              <li>Étienne Marie Dourver, 2e maître fourrier</li>
+              <li>Constant Léopold Corbineau, second maître de timonerie</li>
+              <li>Victor Marie Dourver, capitaine de frégate</li>
+              <li>Louis Désiré Marie Dourver, lieutenant de vaisseau</li>
+              <li>Jean Malgorn, journalier aux vivres, sergent de ville</li>
+              <li>Marie Jeanne Louise Malgorn, pensionnée de la Marine</li>
             </ul>
           </article>
           <article class="job-group">
             <h3>Cabotage et négoce</h3>
             <ul>
-              <li>Pierre Marie Lalla, capitaine au commerce <span class="badge index">INDEX</span></li>
-              <li>Mathieu Lalla, capitaine au cabotage <span class="badge index">INDEX</span></li>
-              <li>Michel Marie Prat, maître au cabotage <span class="badge index">INDEX</span></li>
-              <li>Budoc Prat, honorable marchand <span class="badge index">INDEX</span></li>
-              <li>Joseph Marie Le Coat et Anne Lalla, négociants <span class="badge index">INDEX</span></li>
-              <li>François Marie Allançon, capitaine au cabotage <span class="badge index">INDEX</span></li>
+              <li>Pierre Marie Lalla, capitaine au commerce</li>
+              <li>Mathieu Lalla, capitaine au cabotage</li>
+              <li>Michel Marie Prat, maître au cabotage</li>
+              <li>Budoc Prat, honorable marchand</li>
+              <li>Joseph Marie Le Coat et Anne Lalla, négociants</li>
+              <li>François Marie Allançon, capitaine au cabotage</li>
               <li>Julien Morvan : métier inconnu</li>
             </ul>
           </article>
@@ -312,7 +345,7 @@
             <img src="public/archives/arthur-le-duc-planche.jpg" alt="Planche biographique intitulée Arthur Jacques Le Duc, sculpteur français, 1848-1918" data-lightbox="public/archives/arthur-le-duc-planche.jpg" data-caption="Planche Arthur Jacques Le Duc">
             <div class="body">
               <h3>Planche biographique</h3>
-              <p>Le titre imprimé porte « Arthur Jacques Le Duc », « sculpteur français », « 1848 - 1918 ». L'identification du portrait avec le sculpteur repose sur ce titre <span class="badge h">H</span>.</p>
+              <p>Le titre imprimé porte « Arthur Jacques Le Duc », « sculpteur français », « 1848 - 1918 ». L'identification du portrait avec le sculpteur repose sur ce titre <button type="button" class="source-mention" data-proof="h" data-source="Le rapport de la phase 4 indique que l'identification du portrait repose sur le titre de la planche.">À confirmer</button>.</p>
               <p class="caption">Cliquer pour agrandir.</p>
             </div>
           </figure>
@@ -366,10 +399,17 @@
         <button class="icon-btn" type="button" id="lightbox-close" aria-label="Fermer">Fermer</button>
       </div>
     </div>
-    <div class="lightbox-stage" id="lightbox-stage">
-      <img id="lightbox-image" alt="">
+    <div class="lightbox-body" id="lightbox-body">
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img id="lightbox-image" alt="">
+      </div>
+      <pre class="lightbox-transcript" id="lightbox-transcript"></pre>
     </div>
   </div>
+
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <aside class="sheet" id="person-detail" hidden aria-live="polite"></aside>
+  <div class="source-pop" id="source-pop" hidden role="dialog" aria-label="Nature de la source"></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="js/data.js"></script>
